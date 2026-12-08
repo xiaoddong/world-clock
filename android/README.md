@@ -3,7 +3,7 @@
 世界时钟的安卓 WebView 封装，打开 <https://zhfl.eu.cc>。
 
 - 包名：`cc.eu.zhfl.time`
-- 版本：1.1.4（versionCode 6）
+- 版本：1.1.5（versionCode 7）
 - 最低安卓：API 21，目标 API 34
 - 权限：仅 INTERNET、ACCESS_NETWORK_STATE
 
@@ -22,7 +22,7 @@ BT=$ANDROID_HOME/build-tools/34.0.0
 JAR=$ANDROID_HOME/platforms/android-34/android.jar
 # 1. 打包资源（版本号在命令行指定；R.java 生成在 gen/）
 $BT/aapt package -f -M AndroidManifest.xml -S res -I $JAR -J gen \
-  --version-code 6 --version-name 1.1.4 -F app-unsigned.apk
+  --version-code 7 --version-name 1.1.5 -F app-unsigned.apk
 # 2. 编译 Java
 javac --release 8 -cp $JAR -d classes src/cc/eu/zhfl/time/MainActivity.java gen/R.java
 # 3. 转 dex 并加入 APK

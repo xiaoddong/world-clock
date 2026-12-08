@@ -39,7 +39,7 @@ Worker 脚本按请求路径返回对应文件，其余路径返回 `index.html`
 
 ## 安卓 APK
 
-`android/` 目录包含 WebView 封装源码（`AndroidManifest.xml`、`MainActivity.java`）和已签名的测试版 APK（`world-clock.apk`，包名 `cc.eu.zhfl.time`，版本 1.1.4（versionCode 6），debug 签名，仅供侧载安装，不可用于上架应用商店）。App 本身是 WebView 壳，打开 <https://zhfl.eu.cc>，内容随网站实时更新。
+`android/` 目录包含 WebView 封装源码（`AndroidManifest.xml`、`MainActivity.java`）和已签名的测试版 APK（`world-clock.apk`，包名 `cc.eu.zhfl.time`，版本 1.1.5（versionCode 7），debug 签名，仅供侧载安装，不可用于上架应用商店）。App 本身是 WebView 壳，打开 <https://zhfl.eu.cc>，内容随网站实时更新。
 
 构建方法见 `android/README.md`。
 
