@@ -342,7 +342,7 @@ __wcScrollTop();
     </label>
     <button type="button" class="sponsor-btn" id="sponsorBtn" aria-haspopup="dialog" aria-controls="sponsorOverlay"><span aria-hidden="true">♥</span><span id="sponsorBtnText">赞助</span></button>
     </div>
-    <a class="download-btn" href="/world-clock.apk" download="world-clock.apk" aria-label="下载安卓 App（APK 安装包）"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>下载 App</span><span class="dl-sub">ANDROID APK</span></a>
+    <a class="download-btn" id="appActionBtn" href="/world-clock.apk" download="world-clock.apk" aria-label="下载安卓 App（APK 安装包）"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span id="appActionText">下载 App</span><span class="dl-sub" id="appActionSub">ANDROID APK</span></a>
   </div>
 
   <!-- Sponsor dialog -->
@@ -3153,6 +3153,32 @@ var SPONSOR_I18N = {
 };
 function sponsorText(){ return SPONSOR_I18N[state.lang] || SPONSOR_I18N["en"]; }
 
+// App 内按钮：App 的 WebView 在 User-Agent 里带 "WorldClockApp/版本号"（如 WorldClockApp/1.1.6）。
+// 在 App 内时，右上角按钮由“下载 App”变为“检查更新”（文案随界面语言），点击调用 App 原生的
+// window.WorldClockApp.checkForUpdate()；普通浏览器里保持原样，点击下载 /world-clock.apk。
+var IS_WORLD_CLOCK_APP = (navigator.userAgent || "").indexOf("WorldClockApp") > -1;
+var CHECK_UPDATE_I18N = {
+  "zh-CN":"检查更新", "zh-TW":"檢查更新", "en":"Check for updates",
+  "fr":"Vérifier les mises à jour", "de":"Nach Updates suchen", "es":"Buscar actualizaciones",
+  "pt":"Verificar atualizações", "it":"Controlla aggiornamenti", "la":"Renovationes quaere",
+  "ru":"Проверить обновления", "ar":"التحقق من التحديثات", "ja":"アップデートを確認",
+  "ko":"업데이트 확인", "hi":"अपडेट जाँचें", "id":"Periksa pembaruan",
+  "tr":"Güncellemeleri kontrol et", "nl":"Controleren op updates", "vi":"Kiểm tra cập nhật",
+  "th":"ตรวจหาการอัปเดต"
+};
+function updateAppActionBtn(){
+  if(!IS_WORLD_CLOCK_APP) return;
+  var btn = document.getElementById("appActionBtn");
+  if(!btn) return;
+  var txt = CHECK_UPDATE_I18N[state.lang] || CHECK_UPDATE_I18N["en"];
+  var label = document.getElementById("appActionText");
+  if(label) label.textContent = txt;
+  var sub = document.getElementById("appActionSub");
+  if(sub) sub.hidden = true;
+  btn.setAttribute("aria-label", txt);
+  btn.removeAttribute("download");
+}
+
 // 国家下拉框
 var jumpSel = document.getElementById("countryJump");
 
@@ -3197,6 +3223,7 @@ function applyLang(){
   var _wsl = document.getElementById("sponsorWiseLabel"); if(_wsl) _wsl.textContent = sp.wiseLabel || "Wise";
   var _wcb = document.getElementById("sponsorWiseCopyBtn"); if(_wcb && !_wcb.dataset.copied) _wcb.textContent = sp.copy || "Copy";
   var _wsh = document.getElementById("sponsorWiseHint"); if(_wsh) _wsh.textContent = sp.wiseHint || "";
+  updateAppActionBtn();
   updateHint();
   document.getElementById("statsBar").innerHTML =
     "<span>"+tpl(t.countriesN,{n:"<b>"+COUNTRIES.length+"</b>"})+"</span>"
@@ -3360,6 +3387,17 @@ document.getElementById("sponsorCloseBtn").addEventListener("click", closeSponso
 document.getElementById("sponsorCloseX").addEventListener("click", closeSponsor);
 sponsorOverlay.addEventListener("click", function(e){ if(e.target===sponsorOverlay) closeSponsor(); });
 document.addEventListener("keydown", function(e){ if(e.key==="Escape" && sponsorOverlay.classList.contains("is-open")) closeSponsor(); });
+
+// App 内点击“检查更新”：调用 App 原生检查更新（去 GitHub 查新版并弹窗询问），不触发网页下载
+var appActionBtn = document.getElementById("appActionBtn");
+if(appActionBtn && IS_WORLD_CLOCK_APP){
+  appActionBtn.addEventListener("click", function(e){
+    e.preventDefault();
+    if(window.WorldClockApp && typeof window.WorldClockApp.checkForUpdate === "function"){
+      window.WorldClockApp.checkForUpdate();
+    }
+  });
+}
 
 applyLang();
 locateHero();
