@@ -2,7 +2,7 @@
 
 全球 243 个国家和地区、7304 个城市的当前本地时间与实时天气，每秒自动更新。
 
-在线演示：<https://time.zhfl.eu.cc>
+在线演示：<https://zhfl.eu.cc>
 
 World Clock for 243 countries & territories and 7,304 cities, with live local time and real-time weather, updating every second.
 
@@ -39,7 +39,7 @@ Worker 脚本按请求路径返回对应文件，其余路径返回 `index.html`
 
 ## 安卓 APK
 
-`android/` 目录包含 WebView 封装源码（`AndroidManifest.xml`、`MainActivity.java`）和已签名的测试版 APK（`world-clock.apk`，包名 `cc.eu.zhfl.time`，版本 1.1.0（versionCode 2），debug 签名，仅供侧载安装，不可用于上架应用商店）。App 本身是 WebView 壳，打开 <https://time.zhfl.eu.cc>，内容随网站实时更新。
+`android/` 目录包含 WebView 封装源码（`AndroidManifest.xml`、`MainActivity.java`）和已签名的测试版 APK（`world-clock.apk`，包名 `cc.eu.zhfl.time`，版本 1.1.1（versionCode 3），debug 签名，仅供侧载安装，不可用于上架应用商店）。App 本身是 WebView 壳，打开 <https://zhfl.eu.cc>，内容随网站实时更新。
 
 构建方法见 `android/README.md`。
 

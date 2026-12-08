@@ -7,7 +7,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
-    public static final String HOME_URL = "https://time.zhfl.eu.cc";
+    public static final String HOME_URL = "https://zhfl.eu.cc";
     private WebView webView;
 
     @Override
