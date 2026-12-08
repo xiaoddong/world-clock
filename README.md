@@ -1,15 +1,15 @@
 # 世界时钟 World Clock
 
-全球 243 个国家和地区、1840 个城市的当前本地时间与实时天气，每秒自动更新。
+全球 243 个国家和地区、7304 个城市的当前本地时间与实时天气，每秒自动更新。
 
 在线演示：<https://time.zhfl.eu.cc>
 
-World Clock for 243 countries & territories and 1,840 cities, with live local time and real-time weather, updating every second.
+World Clock for 243 countries & territories and 7,304 cities, with live local time and real-time weather, updating every second.
 
 ## 功能
 
-- 顶部实时北京时间，附纽约、伦敦、东京、悉尼快捷时间
-- 按国家 / 地区 / 时区，分组浏览 1840 个城市
+- 顶部大时钟按打开网页的 IP 显示所在城市时间（定位不到时显示所在区域最大城市，再不行显示北京），附纽约、伦敦、柏林、东京、悉尼快捷时间
+- 按大洲分组浏览 243 个国家和地区；中国按省、地级市、县区三级展开（3393 条），美国等 9 国按全国前 30 + 各省前 5，日本等 24 国按全国前 20，其余国家按前 10；中国香港、中国澳门点开直接是 1 个城市，中国台湾单独列出、下面是 22 个市/县（不显示乡镇一级）
 - 每张城市卡片显示当地时间、日期星期、UTC 偏移、日夜、与北京的时差
 - 实时天气（Open-Meteo）：温度、天气状况、体感、湿度、风速，按需加载
 - 19 种界面语言，右上角切换；阿拉伯语自动切换为 RTL
@@ -39,7 +39,7 @@ Worker 脚本按请求路径返回对应文件，其余路径返回 `index.html`
 
 ## 安卓 APK
 
-`android/` 目录包含 WebView 封装源码（`AndroidManifest.xml`、`MainActivity.java`）和已签名的测试版 APK（`world-clock.apk`，包名 `cc.eu.zhfl.time`，版本 1.0.0，debug 签名，仅供侧载安装，不可用于上架应用商店）。
+`android/` 目录包含 WebView 封装源码（`AndroidManifest.xml`、`MainActivity.java`）和已签名的测试版 APK（`world-clock.apk`，包名 `cc.eu.zhfl.time`，版本 1.1.0（versionCode 2），debug 签名，仅供侧载安装，不可用于上架应用商店）。App 本身是 WebView 壳，打开 <https://time.zhfl.eu.cc>，内容随网站实时更新。
 
 构建方法见 `android/README.md`。
 

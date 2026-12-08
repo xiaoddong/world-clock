@@ -3,7 +3,7 @@
 世界时钟的安卓 WebView 封装，打开 <https://time.zhfl.eu.cc>。
 
 - 包名：`cc.eu.zhfl.time`
-- 版本：1.0.0（versionCode 1）
+- 版本：1.1.0（versionCode 2）
 - 最低安卓：API 21，目标 API 34
 - 权限：仅 INTERNET、ACCESS_NETWORK_STATE
 
@@ -17,18 +17,23 @@
 需要 JDK 17 与 Android SDK（platform-tools、platforms;android-34、build-tools;34.0.0）：
 
 ```bash
-export JAVA_HOME=/path/to/jdk-17
-export ANDROID_HOME=/path/to/android-sdk
-aapt2 compile --dir res -o compiled.zip
-aapt2 link -o app-unsigned.apk -I $ANDROID_HOME/platforms/android-34/android.jar \
-  --manifest AndroidManifest.xml --java gen compiled.zip
-javac -d classes -cp $ANDROID_HOME/platforms/android-34/android.jar \
-  $(find src gen -name '*.java')
-d8 --lib $ANDROID_HOME/platforms/android-34/android.jar \
-  --output . $(find classes -name '*.class')
-zipalign -f 4 app-unsigned.apk app-aligned.apk
-apksigner sign --ks debug.keystore --ks-pass pass:android \
-  --key-pass pass:android --ks-key-alias androiddebugkey app-aligned.apk
+export PATH=/path/to/jdk-17/bin:$PATH
+BT=$ANDROID_HOME/build-tools/34.0.0
+JAR=$ANDROID_HOME/platforms/android-34/android.jar
+# 1. 打包资源（版本号在命令行指定；R.java 生成在 gen/）
+$BT/aapt package -f -M AndroidManifest.xml -S res -I $JAR -J gen \
+  --version-code 2 --version-name 1.1.0 -F app-unsigned.apk
+# 2. 编译 Java
+javac --release 8 -cp $JAR -d classes src/cc/eu/zhfl/time/MainActivity.java gen/R.java
+# 3. 转 dex 并加入 APK
+$BT/d8 --output dex --lib $JAR classes/cc/eu/zhfl/time/*.class
+$BT/aapt add app-unsigned.apk dex/classes.dex
+# 4. 对齐并用同一 debug.keystore 签名（升级安装必须用同一个签名）
+$BT/zipalign -f 4 app-unsigned.apk app-aligned.apk
+$BT/apksigner sign --ks debug.keystore --ks-pass pass:android \
+  --key-pass pass:android --ks-key-alias androiddebugkey \
+  --out world-clock.apk app-aligned.apk
+$BT/apksigner verify world-clock.apk
 ```
 
 正式发布请用自己的 release keystore 重新签名，不要用 debug.keystore。
