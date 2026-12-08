@@ -1,1 +1,1 @@
-{"apkUrl":"https://github.com/xiaoddong/world-clock/raw/main/android/world-clock.apk","notes":"App 内新增检查更新：赞助弹窗二维码去字、两二维码与两帐号对齐。","versionCode":8,"versionName":"1.1.6"}
+{"apkUrl": "https://github.com/xiaoddong/world-clock/raw/main/android/world-clock.apk", "notes": "修复 1.1.6 启动黑屏闪退：Android 13+ 注册下载完成广播须带 RECEIVER_NOT_EXPORTED。", "versionCode": 9, "versionName": "1.1.7"}
