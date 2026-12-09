@@ -1,1 +1,1 @@
-{"apkUrl":"https://github.com/xiaoddong/world-clock/raw/main/android/world-clock.apk","notes":"捐赠弹窗改版：按钮改为“捐赠”，弹窗在按钮下方显示，微信与支付宝二维码各附复制二维码图片的按钮，底部加“此为免费项目，感谢你的捐赠。”；下载 App 按钮移至与“时间说明”同一行、右对齐、同尺寸。","versionCode":10,"versionName":"1.1.8"}
+{"apkUrl":"https://zhfl.eu.cc/world-clock.apk","notes":"修复 1.1.8/1.1.9 无法安装：打包时 classes.dex 被误放进 dex/ 子目录，安装器找不到程序代码；现已放回 APK 根目录，与 1.1.7 结构一致。另：应用内更新改从官网下载，下载完成时先校验下载状态。","versionCode":12,"versionName":"1.1.10"}

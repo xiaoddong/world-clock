@@ -34,7 +34,7 @@ public class MainActivity extends Activity {
     public static final String VERSION_URL =
             "https://raw.githubusercontent.com/xiaoddong/world-clock/main/android/version.json";
     public static final String APK_URL =
-            "https://github.com/xiaoddong/world-clock/raw/main/android/world-clock.apk";
+            "https://zhfl.eu.cc/world-clock.apk";
     private WebView webView;
     private long pendingDownloadId = -1;
 
@@ -47,6 +47,29 @@ public class MainActivity extends Activity {
             }
             pendingDownloadId = -1;
             DownloadManager dm = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
+            // Only install when the download really succeeded; a failed or
+            // truncated download must never reach the package installer.
+            DownloadManager.Query query = new DownloadManager.Query();
+            query.setFilterById(id);
+            android.database.Cursor cursor = null;
+            int status = DownloadManager.STATUS_FAILED;
+            try {
+                cursor = dm.query(query);
+                if (cursor != null && cursor.moveToFirst()) {
+                    status = cursor.getInt(cursor.getColumnIndex(
+                            DownloadManager.COLUMN_STATUS));
+                }
+            } catch (Exception ignored) {
+            } finally {
+                if (cursor != null) {
+                    cursor.close();
+                }
+            }
+            if (status != DownloadManager.STATUS_SUCCESSFUL) {
+                Toast.makeText(MainActivity.this, "下载失败，请检查网络后重试",
+                        Toast.LENGTH_LONG).show();
+                return;
+            }
             Uri uri = dm.getUriForDownloadedFile(id);
             if (uri == null) {
                 Toast.makeText(MainActivity.this, "下载失败，请重试", Toast.LENGTH_LONG).show();
