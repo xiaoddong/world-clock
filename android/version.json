@@ -1,1 +1,1 @@
-{"apkUrl": "https://github.com/xiaoddong/world-clock/raw/main/android/world-clock.apk", "notes": "修复 1.1.6 启动黑屏闪退：Android 13+ 注册下载完成广播须带 RECEIVER_NOT_EXPORTED。", "versionCode": 9, "versionName": "1.1.7"}
+{"apkUrl":"https://github.com/xiaoddong/world-clock/raw/main/android/world-clock.apk","notes":"捐赠弹窗改版：按钮改为“捐赠”，弹窗在按钮下方显示，微信与支付宝二维码各附复制二维码图片的按钮，底部加“此为免费项目，感谢你的捐赠。”；下载 App 按钮移至与“时间说明”同一行、右对齐、同尺寸。","versionCode":10,"versionName":"1.1.8"}

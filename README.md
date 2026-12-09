@@ -15,8 +15,8 @@ World Clock for 243 countries & territories and 7,304 cities, with live local ti
 - 19 种界面语言，右上角切换；阿拉伯语自动切换为 RTL
 - 搜索城市 / 国家；国家下拉框按英文 A–Z 排序
 - 可安装为 PWA：添加到手机主屏幕，离线也能打开看时间
-- 安卓 APK：见 `android/world-clock.apk`，或点页面右上角“下载 App”
-- 赞助：页面右上角“赞助”弹窗，微信 `Acsterr`、Wise `@fenglinz11`
+- 安卓 APK：见 `android/world-clock.apk`，或点页面上的“下载 App”按钮
+- 捐赠：页面右上角“捐赠”弹窗，微信与支付宝二维码，各附复制二维码图片的按钮
 
 ## 本地运行
 
@@ -39,7 +39,7 @@ Worker 脚本按请求路径返回对应文件，其余路径返回 `index.html`
 
 ## 安卓 APK
 
-`android/` 目录包含 WebView 封装源码（`AndroidManifest.xml`、`MainActivity.java`）和已签名的测试版 APK（`world-clock.apk`，包名 `cc.eu.zhfl.time`，版本 1.1.7（versionCode 9），debug 签名，仅供侧载安装，不可用于上架应用商店）。App 本身是 WebView 壳，打开 <https://zhfl.eu.cc>，内容随网站实时更新。
+`android/` 目录包含 WebView 封装源码（`AndroidManifest.xml`、`MainActivity.java`）和已签名的测试版 APK（`world-clock.apk`，包名 `cc.eu.zhfl.time`，版本 1.1.8（versionCode 10），debug 签名，仅供侧载安装，不可用于上架应用商店）。App 本身是 WebView 壳，打开 <https://zhfl.eu.cc>，内容随网站实时更新。
 
 构建方法见 `android/README.md`。
 
